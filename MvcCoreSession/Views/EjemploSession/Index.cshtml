@@ -1,0 +1,46 @@
+﻿@using MvcCoreSession.Models
+@using MvcCoreSession.Helpers
+
+<h1>Ejemplos Session</h1>
+
+<h2 style="color:aqua;">
+    Nombre Sesion: @Context.Session.GetString("NOMBRE")
+</h2>
+<h2 style="color:brown">
+    Hora Sesion: @Context.Session.GetString("HORA")
+</h2>
+@* ahora vamos a dibujar la mascota desde la sesión *@
+@{
+    byte[] datosMascota = Context.Session.Get("mascota");
+    if (datosMascota != null)
+    {
+        Mascota mascota = HelperBinarySession.ByteToObject<Mascota>(datosMascota);
+        <div class="card mt-3" style="width: 18rem;">
+            <div class="card-body">
+                <h5 class="card-title">Mascota en Sesión</h5>
+                <p class="card-text">
+                    <strong>Nombre:</strong> @mascota.Nombre<br />
+                    <strong>Raza:</strong> @mascota.Raza<br />
+                    <strong>Edad:</strong> @mascota.Edad años
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted mt-3">No hay mascota almacenada en la sesión</p>
+    }
+}
+
+
+<ul class="list-group mt-3">
+    <li class="list-group-item">
+        <a asp-controller="EjemploSession" asp-action="SessionSimple">Session Simple</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="EjemploSession" asp-action="SessionMascotaBytes">Session Mascota Bytes</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="EjemploSession" asp-action="SessionListaMascotas">Session Lista Mascotas</a>
+    </li>
+</ul>

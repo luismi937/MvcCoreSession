@@ -1,0 +1,15 @@
+﻿
+
+<h1>SessionSimple</h1>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionSimple" asp-route-accion="almacenar">Almacenar Datos</a>
+</p>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionSimple" asp-route-accion="mostrar">Mostrar Datos</a>
+</p>
+<h2 style="color: red;">@ViewData["Mensaje"]</h2>
+<h2 style="color:aqua;">@ViewData["NOMBRE"]</h2>
+<h2 style="color:brown;">@ViewData["HORA"]</h2>
+<p>
+    <a asp-controller="EjemploSession" asp-action="Index">Volver a Index</a>
+</p>

@@ -1,0 +1,26 @@
+﻿@{
+    List<Mascota> mascotas = ViewData["MASCOTAS"] as List<Mascota>;
+}
+
+<h1>Ejemplo Session Lista Mascotas</h1>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionListaMascotas" asp-route-accion="almacenar">Almacenar Lista Mascotas</a>
+</p>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionListaMascotas" asp-route-accion="mostrar">Mostrar Lista Mascotas</a>
+</p>
+<h2 style="color: red;">@ViewData["Mensaje"]</h2>
+@if(mascotas != null){
+    <ul class="list-group">
+        @foreach(var mascota in mascotas){
+            <li class="list-group-item">
+                <strong>Nombre:</strong> @mascota.Nombre <br />
+                <strong>Raza:</strong> @mascota.Raza <br />
+                <strong>Edad:</strong> @mascota.Edad
+            </li>
+        }
+    </ul>
+}
+<p>
+    <a asp-controller="EjemploSession" asp-action="Index">Volver a Index</a>
+</p>

@@ -1,0 +1,16 @@
+﻿@{
+    Mascota mascota = new Mascota() { Nombre = "Firulais", Edad = 5, Raza = "Labrador" };
+}
+<h1>Ejemplo Session Mascota Bytes</h1>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotaBytes" asp-route-accion="almacenar">Almacenar Mascota</a>
+</p>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotaBytes" asp-route-accion="mostrar">Mostrar Mascota</a>
+</p>
+<h2 style="color: red;">@ViewData["Mensaje"]</h2>
+@if(mascota != null){
+    <h2 style="color:aqua;">Nombre: @ViewData["NOMBRE"]</h2>
+    <h2 style="color:brown;">Edad: @ViewData["EDAD"]</h2>
+    <h2 style="color:green;">Raza: @ViewData["RAZA"]</h2>
+}
