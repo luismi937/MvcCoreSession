@@ -1,0 +1,38 @@
+﻿Crea la vista al completo 
+@using MvcCoreSession.Models
+@using MvcCoreSession.Helpers
+@{
+    string jsonMascota = Context.Session.GetString("mascotaJSON");
+    Mascota mascota = null;
+    if (jsonMascota != null)
+    {
+        mascota = HelpersJsonSession.DeserializeObject<Mascota>(jsonMascota);
+    }
+}
+<h1>Ejemplo Session Mascota Genérica</h1>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotaGeneric" asp-route-accion="almacenar">Almacenar Mascota Genérica</a>
+</p>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotaGeneric" asp-route-accion="mostrar">Mostrar Mascota Genérica</a>
+</p>
+<h2 style="color: red;">@ViewData["Mensaje"]</h2>
+@if(mascota != null){
+    <div class="card mt-3" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Mascota Genérica en Sesión</h5>
+            <p class="card-text">
+                <strong>Nombre:</strong> @mascota.Nombre<br />
+                <strong>Raza:</strong> @mascota.Raza<br />
+                <strong>Edad:</strong> @mascota.Edad años
+            </p>
+        </div>
+    </div>
+}
+else
+{
+    <p class="text-muted">No hay datos de mascota en la sesión.</p>
+}
+<p>
+    <a asp-controller="EjemploSession" asp-action="Index">Volver a Index</a>
+</p>

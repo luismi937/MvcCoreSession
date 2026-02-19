@@ -1,0 +1,51 @@
+﻿crea la view completa
+@using MvcCoreSession.Models
+@using MvcCoreSession.Helpers
+haz la vista completa para mostrar la mascota en formato JSON desde la sesión, similar a como se hizo en Index.cshtml pero con un diseño diferente, por ejemplo usando una tabla para mostrar los datos de la mascota.
+@{
+    string jsonMascota = Context.Session.GetString("mascotaJSON");
+    Mascota mascota = null;
+    if (jsonMascota != null)
+    {
+        mascota = HelperJsonSession.DeserializeObject<Mascota>(jsonMascota);
+    }
+}
+<h1>Ejemplo Session Mascota JSON</h1>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotaJson" asp-route-accion="almacenar">Almacenar Mascota en JSON</a>
+</p>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotaJson" asp-route-accion="mostrar">Mostrar Mascota desde JSON</a>
+</p>
+<h2 style="color: red;">@ViewData["Mensaje"]</h2>
+@if(mascota != null){
+    <table class="table table-bordered mt-3">
+        <thead class="thead-light">
+            <tr>
+                <th>Propiedad</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Nombre</strong></td>
+                <td>@mascota.Nombre</td>
+            </tr>
+            <tr>
+                <td><strong>Raza</strong></td>
+                <td>@mascota.Raza</td>
+            </tr>
+            <tr>
+                <td><strong>Edad</strong></td>
+                <td>@mascota.Edad años</td>
+            </tr>
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted mt-3">No hay mascota almacenada en la sesión en formato JSON</p>
+}
+<p>
+    <a asp-controller="EjemploSession" asp-action="Index">Volver a Index</a>
+</p>
